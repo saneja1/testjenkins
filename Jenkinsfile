@@ -2,11 +2,8 @@ pipeline {
     agent any
     
     environment {
-        // Docker Hub credentials ID (you'll need to add this in Jenkins)
-        DOCKER_HUB_CREDENTIALS = 'dockerhub-credentials'
-        
-        // Docker image name - change 'yourusername' to your Docker Hub username
-        DOCKER_IMAGE = 'yourusername/streamlit-app'
+        // Docker image name (local only, no Docker Hub push)
+        DOCKER_IMAGE = 'streamlit-app'
         
         // Image tag (using build number)
         IMAGE_TAG = "${BUILD_NUMBER}"
@@ -35,25 +32,6 @@ pipeline {
                         docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} .
                         docker tag ${DOCKER_IMAGE}:${IMAGE_TAG} ${DOCKER_IMAGE}:latest
                     """
-                }
-            }
-        }
-        
-        stage('Push to Docker Hub') {
-            steps {
-                script {
-                    echo 'Pushing image to Docker Hub...'
-                    withCredentials([usernamePassword(
-                        credentialsId: DOCKER_HUB_CREDENTIALS,
-                        usernameVariable: 'DOCKER_USER',
-                        passwordVariable: 'DOCKER_PASS'
-                    )]) {
-                        sh """
-                            echo \$DOCKER_PASS | docker login -u \$DOCKER_USER --password-stdin
-                            docker push ${DOCKER_IMAGE}:${IMAGE_TAG}
-                            docker push ${DOCKER_IMAGE}:latest
-                        """
-                    }
                 }
             }
         }
