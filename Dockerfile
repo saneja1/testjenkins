@@ -1,5 +1,5 @@
 # Use Python base image from local certified registry
-FROM 172.19.59.87:5051/cf_ub22_py311_prom
+FROM 172.19.59.87:5051/cf_ub22_py311_prom:v1
 
 # Set working directory
 WORKDIR /app
