@@ -8,40 +8,40 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for beautiful styling
+# Custom CSS for dark theme styling
 st.markdown("""
     <style>
     .main {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     }
     .stApp {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     }
     .big-font {
         font-size: 60px !important;
         font-weight: bold;
-        color: white;
+        color: #00d9ff;
         text-align: center;
         padding: 50px;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        text-shadow: 2px 2px 8px rgba(0, 217, 255, 0.5);
         animation: fadeIn 2s;
     }
     .subtitle {
         font-size: 24px;
-        color: #f0f0f0;
+        color: #a8dadc;
         text-align: center;
         margin-top: -30px;
         animation: fadeIn 3s;
     }
     .card {
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.05);
         backdrop-filter: blur(10px);
         border-radius: 20px;
         padding: 40px;
         margin: 20px auto;
         max-width: 800px;
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 8px 32px 0 rgba(0, 217, 255, 0.2);
+        border: 1px solid rgba(0, 217, 255, 0.3);
     }
     @keyframes fadeIn {
         from { opacity: 0; transform: translateY(-20px); }
