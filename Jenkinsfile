@@ -2,16 +2,19 @@ pipeline {
     agent any
     
     environment {
-        // Docker image name (local only, no Docker Hub push)
-        DOCKER_IMAGE = 'streamlit-app'
+        // Docker Hub credentials
+        DOCKER_HUB_CREDENTIALS = 'dockerhub-credentials'
+        
+        // Docker image name - CHANGE 'yourusername' to your Docker Hub username!
+        DOCKER_IMAGE = 'saneja1/streamlit-app'
         
         // Image tag (using build number)
         IMAGE_TAG = "${BUILD_NUMBER}"
         
-        // Container name
+        // Container name for local deployment
         CONTAINER_NAME = 'streamlit-app'
         
-        // Port mapping
+        // Port mapping for local deployment
         HOST_PORT = '8502'
         CONTAINER_PORT = '8501'
     }
@@ -36,42 +39,53 @@ pipeline {
             }
         }
         
-        stage('Stop Old Container') {
+        stage('Push to Docker Hub') {
             steps {
                 script {
-                    echo 'Stopping old container if exists...'
+                    echo 'Pushing image to Docker Hub...'
+                    withCredentials([usernamePassword(
+                        credentialsId: DOCKER_HUB_CREDENTIALS,
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    )]) {
+                        sh """
+                            echo \$DOCKER_PASS | docker login -u \$DOCKER_USER --password-stdin
+                            docker push ${DOCKER_IMAGE}:${IMAGE_TAG}
+                            docker push ${DOCKER_IMAGE}:latest
+                        """
+                    }
+                }
+            }
+        }
+        
+        stage('Deploy to Kubernetes') {
+            steps {
+                script {
+                    echo 'Deploying to Kubernetes cluster...'
                     sh """
-                        docker stop ${CONTAINER_NAME} || true
-                        docker rm ${CONTAINER_NAME} || true
+                        # Replace IMAGE_TAG in k8s-deployment.yaml with actual tag
+                        sed 's|IMAGE_TAG|${IMAGE_TAG}|g' k8s-deployment.yaml > k8s-deployment-${BUILD_NUMBER}.yaml
+                        
+                        # Apply the deployment
+                        kubectl apply -f k8s-deployment-${BUILD_NUMBER}.yaml
+                        
+                        # Wait for rollout to complete
+                        kubectl rollout status deployment/streamlit-app --timeout=5m
                     """
                 }
             }
         }
         
-        stage('Deploy Container') {
+        stage('Verify Kubernetes Deployment') {
             steps {
                 script {
-                    echo "Deploying container on port ${HOST_PORT}..."
+                    echo 'Verifying Kubernetes deployment...'
                     sh """
-                        docker run -d \
-                            --name ${CONTAINER_NAME} \
-                            -p ${HOST_PORT}:${CONTAINER_PORT} \
-                            --restart unless-stopped \
-                            ${DOCKER_IMAGE}:latest
+                        kubectl get deployment streamlit-app
+                        kubectl get pods -l app=streamlit-app
+                        kubectl get service streamlit-app-service
                     """
-                }
-            }
-        }
-        
-        stage('Verify Deployment') {
-            steps {
-                script {
-                    echo 'Verifying deployment...'
-                    sh """
-                        sleep 5
-                        docker ps | grep ${CONTAINER_NAME}
-                    """
-                    echo "Application is running on http://localhost:${HOST_PORT}"
+                    echo "Application is available on NodePort 30080"
                 }
             }
         }
@@ -80,7 +94,7 @@ pipeline {
     post {
         success {
             echo 'Pipeline completed successfully!'
-            echo "Your app is available at: http://localhost:${HOST_PORT}"
+            echo "Your app is deployed to Kubernetes and available on NodePort 30080"
         }
         failure {
             echo 'Pipeline failed!'
