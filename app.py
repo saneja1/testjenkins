@@ -64,7 +64,7 @@ st.markdown('<div class="card">', unsafe_allow_html=True)
 
 st.markdown('<div class="emoji-container">👋</div>', unsafe_allow_html=True)
 
-st.markdown('<p class="big-font">Hello How Are You</p>', unsafe_allow_html=True)
+st.markdown('<p class="big-font">Hello, how are you?</p>', unsafe_allow_html=True)
 
 st.markdown('<p class="subtitle">Welcome to this beautiful Streamlit application!</p>', unsafe_allow_html=True)
 
