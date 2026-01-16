@@ -12,10 +12,10 @@ st.set_page_config(
 st.markdown("""
     <style>
     .main {
-        background: linear-gradient(135deg, #014421 0%, #006400 100%);
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
     }
     .stApp {
-        background: linear-gradient(135deg, #014421 0%, #006400 100%);
+        background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
     }
     .big-font {
         font-size: 60px !important;
