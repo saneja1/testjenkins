@@ -1,11 +1,8 @@
-# Use Python base image from local certified registry
-FROM 172.19.59.87:5051/cf_ub22_py311_prom:v1
+# Use Python base image from Docker Hub
+FROM python:3.11-slim
 
 # Set working directory
 WORKDIR /app
-
-# Install pip (base image doesn't include it)
-RUN apt-get update && apt-get install -y python3-pip && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements first (for better caching)
 COPY requirements.txt .
