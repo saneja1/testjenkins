@@ -22,6 +22,7 @@ flowchart LR
     DEV["💻 Developer\nLocal Laptop"]
     GH["🐙 GitHub\nsaneja1/testjenkins"]
     JK["⚙️ Jenkins\nk8s-ai-app VM\n:8080"]
+    IMG["🖼️ Local Docker Image\nsaneja1/streamlit-app\n:BUILD_NUM"]
     DH["🐳 Docker Hub\nsaneja1/streamlit-app\n:BUILD_NUM"]
     KM["🖥️ k8s-master-01\n10.138.0.2:6443"]
     KW["🖥️ k8s-worker-01\n136.109.252.28"]
@@ -32,8 +33,8 @@ flowchart LR
     DEV -->|"git push"| GH
     GH -->|"pollSCM every 3 mins"| JK
     JK -->|"1. Checkout"| GH
-    JK -->|"2. docker build"| JK
-    JK -->|"3. docker push"| DH
+    JK -->|"2. docker build"| IMG
+    IMG -->|"3. docker push"| DH
     JK -->|"4. kubectl apply"| KM
     KM -->|"schedule pods"| KW
     DH -->|"pull image\non pod creation"| KW
