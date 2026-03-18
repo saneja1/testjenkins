@@ -123,7 +123,7 @@ git clone https://github.com/saneja1/testjenkins.git
 cd testjenkins
 ```
 
-### 2. Run locally (without Docker)
+### 2. Run locally (for development/testing)
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -132,20 +132,19 @@ streamlit run app.py
 ```
 Access at `http://localhost:8501`
 
-### 3. Run locally with Docker
-```bash
-docker build -t streamlit-app .
-docker run -p 8502:8501 streamlit-app
-```
-Access at `http://localhost:8502`
+### 3. Deploy via Jenkins Pipeline
+The main deployment path for this project is through Jenkins and Kubernetes — not Docker directly. Jenkins handles the full build and deploy cycle:
 
-### 4. Deploy via Jenkins Pipeline
 1. Open Jenkins at `http://<jenkins-ip>:8080`
 2. Create a new **Pipeline** job
 3. Set **Pipeline script from SCM** → Git → `https://github.com/saneja1/testjenkins`
 4. Click **Build Now** or wait for auto-trigger (every 3 minutes)
 
-### 5. Access the deployed app
+Jenkins will automatically:
+- Build the Docker image and push it to Docker Hub
+- Deploy pods to the Kubernetes cluster via `kubectl apply`
+
+### 4. Access the deployed app
 ```
 http://<worker-node-ip>:30080
 ```
