@@ -12,10 +12,10 @@ st.set_page_config(
 st.markdown("""
     <style>
     .main {
-        background: #FFFFFF;
+        background: #2D0047;
     }
     .stApp {
-        background: #FFFFFF;
+        background: #2D0047;
     }
     .big-font {
         font-size: 60px !important;
