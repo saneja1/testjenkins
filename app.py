@@ -2,7 +2,7 @@ import streamlit as st
 
 # Page configuration
 st.set_page_config(
-    page_title="Beautiful Streamlit App",
+    page_title="this is sample test app version1.2",
     page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -64,7 +64,7 @@ st.markdown('<div class="card">', unsafe_allow_html=True)
 
 st.markdown('<div class="emoji-container">👋</div>', unsafe_allow_html=True)
 
-st.markdown('<p class="big-font">This is a sample test application!</p>', unsafe_allow_html=True)
+st.markdown('<p class="big-font">this is sample test app version1.2</p>', unsafe_allow_html=True)
 
 st.markdown('<p class="subtitle">Welcome to this beautiful Streamlit application!</p>', unsafe_allow_html=True)
 
